@@ -2,14 +2,14 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>IEREX // Terminal Workspace</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>IEREX.UI</title>
     <style>
         :root {
             --bg: #030303;
-            --panel: rgba(10, 10, 10, 0.94);
+            --panel: rgba(10, 10, 10, 0.95);
             --border: rgba(255, 255, 255, 0.24);
-            --border-bright: rgba(255, 255, 255, 0.72);
+            --border-bright: rgba(255, 255, 255, 0.78);
             --text: #f5f5f5;
             --muted: #8a8a8a;
             --dim: #454545;
@@ -23,10 +23,11 @@
             font-family: 'Courier New', Courier, 'Lucida Console', monospace;
         }
 
-        body {
+        html, body {
             background-color: var(--bg);
             color: var(--text);
             min-height: 100vh;
+            width: 100%;
             overflow-x: hidden;
             background-image:
                 linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
@@ -50,9 +51,10 @@
         }
 
         /* ============================================================
-           STAGE 1 & 2: FULLSCREEN eDEX-UI BOOT SEQUENCE
-           Stage 1: ~700 lines of fast scrolling code + robotic sound
-           Stage 2: Framed box reveal with "IEREX" in uppercase
+           BOOT OVERLAY:
+           1) Pure App Source Code Scrolls Upward (No header/footer text)
+           2) Clean Border Box with Uppercase "IEREX.UI"
+           3) Enters Workspace
            ============================================================ */
         #boot-screen {
             position: fixed;
@@ -60,11 +62,10 @@
             background: #000000;
             z-index: 9999;
             display: flex;
-            flex-direction: column;
             align-items: center;
             justify-content: center;
-            padding: 18px;
-            transition: opacity 0.6s ease, visibility 0.6s ease;
+            padding: 16px;
+            transition: opacity 0.45s ease, visibility 0.45s ease;
         }
 
         #boot-screen.hidden {
@@ -73,179 +74,70 @@
             pointer-events: none;
         }
 
-        #boot-code-phase {
+        #app-code-scroll-layer {
             position: absolute;
-            inset: 14px;
-            border: 1px solid rgba(255, 255, 255, 0.28);
-            background: #020202;
-            padding: 14px 16px;
+            inset: 0;
+            padding: 16px;
+            overflow: hidden;
             display: flex;
             flex-direction: column;
             justify-content: flex-end;
-            overflow: hidden;
-            transition: opacity 0.35s ease;
+            transition: opacity 0.3s ease;
         }
 
-        #boot-code-phase.fade-out {
+        #app-code-scroll-layer.fade-out {
             opacity: 0;
             pointer-events: none;
         }
 
-        .boot-phase-header {
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            padding: 6px 14px;
-            background: #0a0a0a;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
-            display: flex;
-            justify-content: space-between;
-            font-size: 0.72rem;
-            letter-spacing: 2px;
-            color: #ffffff;
-            z-index: 2;
-        }
-
-        #boot-scroll-feed {
-            font-size: 0.72rem;
+        #app-code-scroll-content {
+            font-size: clamp(0.62rem, 1.4vw, 0.74rem);
             line-height: 1.32;
-            color: #e2e2e2;
+            color: #d8d8d8;
             white-space: pre;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            justify-content: flex-end;
-            height: 100%;
-            padding-top: 28px;
+            transform: translateY(0px);
+            will-change: transform;
         }
 
-        .boot-scroll-line {
-            opacity: 0.9;
-        }
-
-        .boot-scroll-line.hi {
-            color: #ffffff;
-            font-weight: 700;
-        }
-
-        #boot-box-phase {
+        /* Clean Border Box with Uppercase IEREX.UI */
+        #ireks-box-layer {
             opacity: 0;
-            transform: scale(0.92);
+            transform: scale(0.94);
             pointer-events: none;
-            transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-            max-width: 600px;
+            transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
             width: 100%;
+            max-width: 540px;
             z-index: 5;
         }
 
-        #boot-box-phase.active {
+        #ireks-box-layer.active {
             opacity: 1;
             transform: scale(1);
             pointer-events: auto;
         }
 
-        .edex-box {
+        .ireks-border-box {
             border: 2px solid #ffffff;
             background: #040404;
-            padding: 34px 28px 26px;
-            position: relative;
-            box-shadow: 0 0 40px rgba(255, 255, 255, 0.2), inset 0 0 24px rgba(255, 255, 255, 0.06);
-        }
-
-        .edex-box::before {
-            content: "[ IEREX // KERNEL HANDSHAKE COMPLETE ]";
-            position: absolute;
-            top: -10px;
-            left: 16px;
-            background: #000000;
-            padding: 0 10px;
-            font-size: 0.72rem;
-            letter-spacing: 2px;
-            color: #ffffff;
-        }
-
-        .edex-box::after {
-            content: "700+ MODULES LOADED";
-            position: absolute;
-            bottom: -10px;
-            right: 16px;
-            background: #000000;
-            padding: 0 10px;
-            font-size: 0.68rem;
-            letter-spacing: 2px;
-            color: var(--muted);
-        }
-
-        .ierex-title {
-            font-size: clamp(2.8rem, 9vw, 4.8rem);
-            font-weight: 900;
-            letter-spacing: 12px;
+            padding: 36px 24px;
             text-align: center;
+            box-shadow: 0 0 36px rgba(255, 255, 255, 0.18), inset 0 0 20px rgba(255, 255, 255, 0.05);
+        }
+
+        .ireks-box-text {
+            font-size: clamp(2.3rem, 8.5vw, 4.2rem);
+            font-weight: 900;
+            letter-spacing: clamp(4px, 2vw, 10px);
             color: #ffffff;
             text-transform: uppercase;
-            text-shadow: 0 0 22px rgba(255, 255, 255, 0.75);
-            margin-bottom: 10px;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.65);
             animation: glitchFlicker 1.2s infinite alternate;
         }
 
-        .ierex-sub {
-            text-align: center;
-            font-size: 0.78rem;
-            letter-spacing: 3px;
-            color: #cccccc;
-            margin-bottom: 18px;
-        }
-
-        .boot-controls {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .boot-bar-wrap {
-            flex: 1;
-            height: 7px;
-            border: 1px solid #ffffff;
-            padding: 1px;
-        }
-
-        .boot-bar-fill {
-            height: 100%;
-            width: 0%;
-            background: #ffffff;
-            transition: width 0.25s linear;
-        }
-
-        .boot-action-btn {
-            background: #ffffff;
-            color: #000000;
-            border: 1px solid #ffffff;
-            padding: 6px 12px;
-            font-size: 0.72rem;
-            font-weight: 800;
-            cursor: pointer;
-            letter-spacing: 1.5px;
-        }
-
-        .boot-tap-hint {
-            position: fixed;
-            bottom: 22px;
-            right: 26px;
-            font-size: 0.7rem;
-            color: #ffffff;
-            background: rgba(0, 0, 0, 0.85);
-            border: 1px solid rgba(255, 255, 255, 0.45);
-            padding: 5px 10px;
-            letter-spacing: 1.5px;
-            z-index: 10000;
-            cursor: pointer;
-        }
-
         @keyframes glitchFlicker {
-            0% { opacity: 0.94; transform: skewX(0deg); }
-            50% { opacity: 1; transform: skewX(-0.9deg); }
-            100% { opacity: 0.96; transform: skewX(0.7deg); }
+            0% { opacity: 0.95; transform: skewX(0deg); }
+            50% { opacity: 1; transform: skewX(-0.8deg); }
+            100% { opacity: 0.96; transform: skewX(0.6deg); }
         }
 
         /* Top HUD Header */
@@ -253,42 +145,44 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 10px 16px;
+            padding: 10px 14px;
             border-bottom: 1px solid var(--border-bright);
             background: rgba(5, 5, 5, 0.96);
             position: sticky;
             top: 0;
             z-index: 100;
+            gap: 8px;
+            flex-wrap: wrap;
         }
 
         .hud-brand {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
         }
 
         .hud-logo {
-            font-size: 1.35rem;
+            font-size: 1.25rem;
             font-weight: 900;
-            letter-spacing: 5px;
+            letter-spacing: 4px;
             color: #ffffff;
             text-transform: uppercase;
             text-shadow: var(--glow);
         }
 
         .hud-tag {
-            font-size: 0.7rem;
-            padding: 2px 8px;
+            font-size: 0.68rem;
+            padding: 2px 7px;
             border: 1px solid var(--border-bright);
             color: #d4d4d4;
-            letter-spacing: 1.5px;
+            letter-spacing: 1.2px;
         }
 
         .hud-right {
             display: flex;
             align-items: center;
-            gap: 10px;
-            font-size: 0.78rem;
+            gap: 8px;
+            font-size: 0.76rem;
             color: #d4d4d4;
         }
 
@@ -296,11 +190,12 @@
             background: transparent;
             color: #ffffff;
             border: 1px solid var(--border-bright);
-            padding: 4px 10px;
-            font-size: 0.72rem;
+            padding: 5px 10px;
+            font-size: 0.7rem;
             cursor: pointer;
             letter-spacing: 1px;
             transition: 0.15s;
+            touch-action: manipulation;
         }
 
         .hud-btn:hover, .hud-btn.active {
@@ -308,7 +203,7 @@
             color: #000000;
         }
 
-        /* 3-Column eDEX-UI Style Deck */
+        /* 3-Column Workspace Grid (Laptop + Mobile Unified) */
         .deck-grid {
             display: grid;
             grid-template-columns: 310px 1fr 410px;
@@ -355,19 +250,19 @@
             padding: 7px 12px;
             border-bottom: 1px solid var(--border);
             background: rgba(255, 255, 255, 0.04);
-            font-size: 0.73rem;
-            letter-spacing: 2px;
+            font-size: 0.72rem;
+            letter-spacing: 1.8px;
             font-weight: 700;
             color: #ffffff;
         }
 
         .panel-head span.sub {
             color: var(--muted);
-            font-size: 0.68rem;
+            font-size: 0.66rem;
             letter-spacing: 1px;
         }
 
-        /* LEFT COLUMN: Rotating B&W Earth Globe + Scrolling Code Stream */
+        /* LEFT COLUMN: Earth Globe + Code Stream */
         .left-col {
             display: flex;
             flex-direction: column;
@@ -383,8 +278,8 @@
         }
 
         #earth-canvas {
-            width: 240px;
-            height: 240px;
+            width: min(240px, 68vw);
+            height: min(240px, 68vw);
             display: block;
             filter: contrast(1.2) drop-shadow(0 0 10px rgba(255, 255, 255, 0.22));
         }
@@ -393,7 +288,7 @@
             width: 100%;
             display: flex;
             justify-content: space-between;
-            font-size: 0.68rem;
+            font-size: 0.66rem;
             color: var(--muted);
             border-top: 1px dashed var(--dim);
             padding-top: 8px;
@@ -402,7 +297,7 @@
 
         .stream-panel {
             flex: 1;
-            min-height: 260px;
+            min-height: 240px;
         }
 
         .code-stream {
@@ -415,7 +310,7 @@
             display: flex;
             flex-direction: column;
             justify-content: flex-end;
-            max-height: 360px;
+            max-height: 350px;
         }
 
         .code-line {
@@ -430,7 +325,7 @@
             font-weight: 700;
         }
 
-        /* CENTER COLUMN: System Telemetry + Visualizer + Quick Notes/Scratchpad */
+        /* CENTER COLUMN: Telemetry + Wave + Scratchpad */
         .center-col {
             display: flex;
             flex-direction: column;
@@ -451,13 +346,13 @@
         }
 
         .stat-label {
-            font-size: 0.68rem;
+            font-size: 0.66rem;
             color: var(--muted);
-            letter-spacing: 1.5px;
+            letter-spacing: 1.2px;
         }
 
         .stat-val {
-            font-size: 1.35rem;
+            font-size: 1.3rem;
             font-weight: 900;
             color: #ffffff;
             margin: 4px 0;
@@ -485,7 +380,7 @@
 
         #wave-canvas {
             width: 100%;
-            height: 120px;
+            height: 115px;
             border: 1px solid var(--border);
             background: #020202;
             display: block;
@@ -500,18 +395,18 @@
         .scratch-area {
             flex: 1;
             width: 100%;
-            min-height: 150px;
+            min-height: 140px;
             background: #040404;
             color: #e5e5e5;
             border: none;
             padding: 12px;
-            font-size: 0.82rem;
+            font-size: 0.84rem;
             line-height: 1.5;
             resize: none;
             outline: none;
         }
 
-        /* RIGHT COLUMN: Termux Style Coding & Execution Workspace */
+        /* RIGHT COLUMN: Termux Code Shell */
         .right-col {
             display: flex;
             flex-direction: column;
@@ -538,11 +433,12 @@
             background: #111111;
             color: #ffffff;
             border: 1px solid var(--border-bright);
-            padding: 5px 9px;
+            padding: 6px 10px;
             font-size: 0.72rem;
             cursor: pointer;
             letter-spacing: 0.8px;
             transition: 0.15s;
+            touch-action: manipulation;
         }
 
         .t-btn:hover {
@@ -554,10 +450,6 @@
             background: #ffffff;
             color: #000000;
             font-weight: 700;
-        }
-
-        .t-btn.primary:hover {
-            background: #d4d4d4;
         }
 
         .file-banner {
@@ -577,12 +469,12 @@
         .termux-editor {
             width: 100%;
             flex: 1;
-            min-height: 240px;
+            min-height: 230px;
             background: #030303;
             color: #ffffff;
             border: none;
             padding: 12px;
-            font-size: 0.83rem;
+            font-size: 0.84rem;
             line-height: 1.52;
             resize: none;
             outline: none;
@@ -593,8 +485,8 @@
             border-top: 1px solid var(--border-bright);
             background: #000000;
             padding: 10px 12px;
-            min-height: 155px;
-            max-height: 210px;
+            min-height: 145px;
+            max-height: 200px;
             overflow-y: auto;
             font-size: 0.76rem;
             line-height: 1.48;
@@ -615,12 +507,12 @@
             align-items: center;
             border-top: 1px solid var(--border);
             background: #050505;
-            padding: 6px 10px;
+            padding: 8px 10px;
             gap: 6px;
         }
 
         .termux-cmd-row span {
-            font-size: 0.8rem;
+            font-size: 0.84rem;
             font-weight: 700;
             color: #ffffff;
         }
@@ -630,14 +522,14 @@
             background: transparent;
             border: none;
             color: #ffffff;
-            font-size: 0.8rem;
+            font-size: 0.84rem;
             outline: none;
         }
 
         #preview-modal {
             display: none;
             position: fixed;
-            inset: 24px;
+            inset: 16px;
             background: #000000;
             border: 2px solid #ffffff;
             z-index: 9500;
@@ -656,8 +548,8 @@
             padding: 8px 14px;
             background: #111111;
             border-bottom: 1px solid #ffffff;
-            font-size: 0.78rem;
-            letter-spacing: 1.5px;
+            font-size: 0.76rem;
+            letter-spacing: 1.2px;
         }
 
         #preview-frame {
@@ -670,10 +562,16 @@
         @media (max-width: 1080px) {
             .deck-grid {
                 grid-template-columns: 1fr;
+                padding: 10px;
+                gap: 10px;
             }
-            #earth-canvas {
-                width: 210px;
-                height: 210px;
+            .telemetry-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 6px;
+                padding: 8px;
+            }
+            .stat-val {
+                font-size: 1.05rem;
             }
         }
     </style>
@@ -682,51 +580,36 @@
 
     <input type="file" id="code-file-loader" accept=".html,.htm,.js,.css,.py,.sh,.txt,.json,.md" style="display:none;" onchange="loadFileIntoTermux(event)">
 
-    <!-- FULLSCREEN eDEX-UI BOOT SEQUENCE:
-         1) ~700 Lines Rapid Code Scroll + Robotic Telemetry Audio
-         2) Framed IEREX Title Box + eDEX Boot Sound -->
-    <div id="boot-screen" onclick="unlockAudioNow()">
-        <div id="boot-code-phase">
-            <div class="boot-phase-header">
-                <span>IEREX // KERNEL BOOT STREAM</span>
-                <span id="boot-line-counter">LINE 000 / 700</span>
-            </div>
-            <div id="boot-scroll-feed"></div>
+    <!-- Pure Boot Overlay: Only scrolling app code -> Clean IEREX.UI box -->
+    <div id="boot-screen" onclick="unlockAudio()">
+        <div id="app-code-scroll-layer">
+            <pre id="app-code-scroll-content"></pre>
         </div>
 
-        <div id="boot-box-phase">
-            <div class="edex-box">
-                <div class="ierex-title">IEREX</div>
-                <div class="ierex-sub">MONOCHROME HACKER TERMINAL // EDEX-ARCHITECTURE</div>
-                <div class="boot-controls">
-                    <div class="boot-bar-wrap">
-                        <div class="boot-bar-fill" id="boot-bar-fill"></div>
-                    </div>
-                    <button class="boot-action-btn" onclick="event.stopPropagation(); finishBootNow();">ENTER</button>
-                </div>
+        <div id="ireks-box-layer">
+            <div class="ireks-border-box">
+                <div class="ireks-box-text">IEREX.UI</div>
             </div>
         </div>
-
-        <div class="boot-tap-hint" id="tap-sound-hint" onclick="event.stopPropagation(); unlockAudioNow();">TAP FOR ROBOTIC SFX</div>
     </div>
 
-    <!-- Top HUD Bar -->
+    <!-- Top HUD Header -->
     <header class="hud-header">
         <div class="hud-brand">
-            <span class="hud-logo">IEREX</span>
+            <span class="hud-logo">IEREX.UI</span>
             <span class="hud-tag">SYS // ACTIVE</span>
         </div>
         <div class="hud-right">
             <span id="hud-clock">00:00:00</span>
             <button class="hud-btn active" id="sound-toggle-btn" onclick="toggleSound()">SFX: ON</button>
-            <button class="hud-btn" onclick="startFullBootSequence()">REBOOT</button>
+            <button class="hud-btn" onclick="startAppBootSequence()">REBOOT</button>
         </div>
     </header>
 
-    <!-- Main 3-Column Hacker Dashboard -->
+    <!-- Main Workspace -->
     <main class="deck-grid">
 
-        <!-- LEFT: Top Rotating B&W Earth + Bottom Live Running Code -->
+        <!-- LEFT: Earth Globe + Code Stream -->
         <section class="left-col">
             <div class="panel">
                 <div class="panel-head">
@@ -752,7 +635,7 @@
             </div>
         </section>
 
-        <!-- CENTER: System Telemetry, Signal Wave & Operator Scratchpad -->
+        <!-- CENTER: Telemetry + Oscilloscope + Scratchpad -->
         <section class="center-col">
             <div class="panel">
                 <div class="panel-head">
@@ -781,7 +664,7 @@
                         <span>OSCILLOSCOPE // SIGNAL WAVE</span>
                         <span>FREQ: 440Hz // LOCKED</span>
                     </div>
-                    <canvas id="wave-canvas" width="520" height="120"></canvas>
+                    <canvas id="wave-canvas" width="520" height="115"></canvas>
                 </div>
             </div>
 
@@ -790,21 +673,16 @@
                     <span>OPERATOR SCRATCHPAD</span>
                     <span class="sub">LOCAL SESSION NOTES</span>
                 </div>
-                <textarea class="scratch-area" id="scratchpad" oninput="playKeyTypeSound()" placeholder="// Type here with mechanical key sound...
-[IEREX WORKSPACE]
-- Boot: 700-Line Kernel Code Scroll + Robotic Audio -> IEREX Framed Reveal
-- Left: Rotating Monochrome Earth + Live Code Stream
-- Center: Core Telemetry + Oscilloscope + Notes
-- Right: Termux Local Code Editor (Mechanical Typing SFX + Open & Run Files)"></textarea>
+                <textarea class="scratch-area" id="scratchpad" oninput="playKeyTypeSound()" placeholder="// Type here..."></textarea>
             </div>
         </section>
 
-        <!-- RIGHT: Termux Coding Workspace -->
+        <!-- RIGHT: Termux Code Shell -->
         <section class="right-col">
             <div class="panel termux-panel">
                 <div class="panel-head">
                     <span>TERMUX // CODE SHELL</span>
-                    <span class="sub">~/IEREX</span>
+                    <span class="sub">~/IEREX.UI</span>
                 </div>
 
                 <div class="termux-toolbar">
@@ -819,24 +697,23 @@
                     <span id="line-counter">LINES: 12</span>
                 </div>
 
-                <textarea class="termux-editor" id="termux-editor" spellcheck="false" oninput="updateLineCount(); playKeyTypeSound();">// Welcome to IEREX Termux Code Editor
-// Typing anywhere produces mechanical terminal key SFX.
-// Tap "OPEN FILE" to load any code file from your device,
-// or write JavaScript / HTML code below and tap "RUN CODE".
+                <textarea class="termux-editor" id="termux-editor" spellcheck="false" oninput="updateLineCount(); playKeyTypeSound();">// IEREX.UI Code Editor
+// Tap "OPEN FILE" to load a file from your device,
+// or write JavaScript / HTML code and tap "RUN CODE".
 
-const system = "IEREX";
-const mode = "MONOCHROME_EDEX_TERMINAL";
+const app = "IEREX.UI";
+const status = "ONLINE";
 
 function scanNodes(count) {
     for (let i = 1; i <= count; i++) {
-        console.log(`[${system}] Node_0${i} verified -> STATUS: OK`);
+        console.log(`[${app}] Node_0${i} -> ${status}`);
     }
 }
 
 scanNodes(4);</textarea>
 
                 <div class="termux-console" id="termux-console">
-                    <div class="console-line"><span class="prompt-prefix">u0_a194@IEREX:~$</span> Environment ready. Type <span style="color:#fff;">help</span> or tap <span style="color:#fff;">OPEN FILE</span>.</div>
+                    <div class="console-line"><span class="prompt-prefix">u0_a194@IEREX.UI:~$</span> Ready. Type <span style="color:#fff;">help</span> or tap <span style="color:#fff;">OPEN FILE</span>.</div>
                 </div>
 
                 <div class="termux-cmd-row">
@@ -848,10 +725,10 @@ scanNodes(4);</textarea>
 
     </main>
 
-    <!-- Live HTML Preview Modal inside Workspace -->
+    <!-- Live HTML Preview Modal -->
     <div id="preview-modal">
         <div class="preview-bar">
-            <span>IEREX // LIVE HTML SANDBOX OUTPUT</span>
+            <span>IEREX.UI // LIVE SANDBOX</span>
             <button class="hud-btn" onclick="closePreview()">CLOSE [X]</button>
         </div>
         <iframe id="preview-frame" sandbox="allow-scripts"></iframe>
@@ -873,13 +750,8 @@ scanNodes(4);</textarea>
             return audioCtx;
         }
 
-        function unlockAudioNow() {
-            const ctx = ensureAudioCtx();
-            const hint = document.getElementById('tap-sound-hint');
-            if (ctx && ctx.state === 'running' && hint) {
-                hint.style.display = 'none';
-            }
-            playRoboticStreamPulse(3);
+        function unlockAudio() {
+            ensureAudioCtx();
         }
 
         function toggleSound() {
@@ -888,11 +760,11 @@ scanNodes(4);</textarea>
             btn.textContent = soundEnabled ? 'SFX: ON' : 'SFX: OFF';
             btn.classList.toggle('active', soundEnabled);
             if (soundEnabled) {
-                playEdexBoxRevealSound();
+                playBoxRevealSound();
             }
         }
 
-        function playRoboticStreamPulse(step = 0) {
+        function playRoboticCodeSound(step = 0) {
             const ctx = ensureAudioCtx();
             if (!ctx || ctx.state !== 'running') return;
 
@@ -902,19 +774,19 @@ scanNodes(4);</textarea>
             const modGain = ctx.createGain();
             const mainGain = ctx.createGain();
 
-            const freqs = [190, 240, 310, 220, 380, 275, 420, 260];
-            const f = freqs[step % freqs.length] + (Math.random() * 45);
+            const freqs = [200, 250, 310, 230, 370, 280, 410, 260];
+            const f = freqs[step % freqs.length] + (Math.random() * 40);
 
             carrier.type = 'sawtooth';
             carrier.frequency.setValueAtTime(f, now);
-            carrier.frequency.exponentialRampToValueAtTime(f * 1.25, now + 0.045);
+            carrier.frequency.exponentialRampToValueAtTime(f * 1.2, now + 0.045);
 
             mod.type = 'square';
-            mod.frequency.setValueAtTime(55, now);
-            modGain.gain.setValueAtTime(85, now);
+            mod.frequency.setValueAtTime(52, now);
+            modGain.gain.setValueAtTime(80, now);
 
             mainGain.gain.setValueAtTime(0.001, now);
-            mainGain.gain.linearRampToValueAtTime(0.065, now + 0.008);
+            mainGain.gain.linearRampToValueAtTime(0.06, now + 0.008);
             mainGain.gain.exponentialRampToValueAtTime(0.001, now + 0.055);
 
             mod.connect(modGain);
@@ -928,13 +800,12 @@ scanNodes(4);</textarea>
             carrier.stop(now + 0.06);
         }
 
-        function playEdexBoxRevealSound() {
+        function playBoxRevealSound() {
             const ctx = ensureAudioCtx();
             if (!ctx || ctx.state !== 'running') return;
 
             const now = ctx.currentTime;
-
-            const bufferSize = Math.floor(ctx.sampleRate * 0.52);
+            const bufferSize = Math.floor(ctx.sampleRate * 0.45);
             const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
             const output = noiseBuffer.getChannelData(0);
             for (let i = 0; i < bufferSize; i++) {
@@ -946,39 +817,37 @@ scanNodes(4);</textarea>
 
             const filter = ctx.createBiquadFilter();
             filter.type = 'bandpass';
-            filter.Q.value = 3.5;
-            filter.frequency.setValueAtTime(200, now);
-            filter.frequency.exponentialRampToValueAtTime(2600, now + 0.2);
-            filter.frequency.exponentialRampToValueAtTime(420, now + 0.5);
+            filter.Q.value = 3.2;
+            filter.frequency.setValueAtTime(220, now);
+            filter.frequency.exponentialRampToValueAtTime(2400, now + 0.18);
+            filter.frequency.exponentialRampToValueAtTime(450, now + 0.44);
 
             const noiseGain = ctx.createGain();
             noiseGain.gain.setValueAtTime(0.001, now);
-            noiseGain.gain.linearRampToValueAtTime(0.24, now + 0.08);
-            noiseGain.gain.exponentialRampToValueAtTime(0.001, now + 0.51);
+            noiseGain.gain.linearRampToValueAtTime(0.22, now + 0.07);
+            noiseGain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
 
             whiteNoise.connect(filter);
             filter.connect(noiseGain);
             noiseGain.connect(ctx.destination);
             whiteNoise.start(now);
-            whiteNoise.stop(now + 0.52);
+            whiteNoise.stop(now + 0.45);
 
-            [330, 495].forEach((startF, idx) => {
-                const osc = ctx.createOscillator();
-                const oscGain = ctx.createGain();
-                osc.type = idx === 0 ? 'sawtooth' : 'triangle';
-                osc.frequency.setValueAtTime(startF, now + 0.04);
-                osc.frequency.exponentialRampToValueAtTime(startF * 3.2, now + 0.24);
-                osc.frequency.exponentialRampToValueAtTime(startF * 1.8, now + 0.44);
+            const osc = ctx.createOscillator();
+            const oscGain = ctx.createGain();
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(340, now + 0.04);
+            osc.frequency.exponentialRampToValueAtTime(1450, now + 0.22);
+            osc.frequency.exponentialRampToValueAtTime(720, now + 0.38);
 
-                oscGain.gain.setValueAtTime(0.001, now + 0.04);
-                oscGain.gain.linearRampToValueAtTime(0.09, now + 0.11);
-                oscGain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+            oscGain.gain.setValueAtTime(0.001, now + 0.04);
+            oscGain.gain.linearRampToValueAtTime(0.1, now + 0.1);
+            oscGain.gain.exponentialRampToValueAtTime(0.001, now + 0.39);
 
-                osc.connect(oscGain);
-                oscGain.connect(ctx.destination);
-                osc.start(now + 0.04);
-                osc.stop(now + 0.46);
-            });
+            osc.connect(oscGain);
+            oscGain.connect(ctx.destination);
+            osc.start(now + 0.04);
+            osc.stop(now + 0.4);
         }
 
         let lastKeyTime = 0;
@@ -1009,103 +878,63 @@ scanNodes(4);</textarea>
             osc.stop(now + 0.028);
         }
 
-        let bootRafId = null;
+        let bootRaf = null;
         let bootTimers = [];
 
-        const kernelTemplates = [
-            "MOV RAX, [IEREX_KERNEL_BASE+0x0040] ; INIT_VECTOR",
-            "SYS_EXECVE("/sbin/ierex_init", ["--edex-mode", "--monochrome"])",
-            "ACPI: RSDP 0x00000000000F05B0 000024 (v02 IEREX )",
-            "PCI: Using configuration type 1 for base access [0xCF8]",
-            "NET: Registered protocol family 16 // ORBITAL_LINK_UP",
-            "DRM: Initialized ierex_fb 1920x1080@60Hz MONOCHROME_1BIT",
-            "SHA256_VERIFY(0x88F91C0A..0x88F9FFFF) -> HASH_MATCH [OK]",
-            "MOUNT /dev/ierex0 on /mnt/termux type ext4 (rw,relatime)",
-            "CPU0: Thermal monitoring enabled (TM1) // CORE_SYNC",
-            "USB: New high-speed interface device number 2 using xhci_hcd",
-            "CRYPT: AES-256-XTS hardware acceleration registered",
-            "SCHED: Starting eDEX-UI telemetry daemon [PID 1024]"
-        ];
-
-        function clearBootTimers() {
-            if (bootRafId) cancelAnimationFrame(bootRafId);
+        function clearBootAll() {
+            if (bootRaf) cancelAnimationFrame(bootRaf);
             bootTimers.forEach(t => clearTimeout(t));
             bootTimers = [];
         }
 
-        function startFullBootSequence() {
-            clearBootTimers();
+        function startAppBootSequence() {
+            clearBootAll();
 
             const bootScreen = document.getElementById('boot-screen');
-            const codePhase = document.getElementById('boot-code-phase');
-            const boxPhase = document.getElementById('boot-box-phase');
-            const feedEl = document.getElementById('boot-scroll-feed');
-            const counterEl = document.getElementById('boot-line-counter');
-            const barEl = document.getElementById('boot-bar-fill');
+            const scrollLayer = document.getElementById('app-code-scroll-layer');
+            const scrollContent = document.getElementById('app-code-scroll-content');
+            const boxLayer = document.getElementById('ireks-box-layer');
 
             bootScreen.classList.remove('hidden');
-            codePhase.classList.remove('fade-out');
-            boxPhase.classList.remove('active');
-            feedEl.innerHTML = '';
-            barEl.style.width = '0%';
+            scrollLayer.classList.remove('fade-out');
+            boxLayer.classList.remove('active');
 
-            const totalLines = 700;
-            let currentLine = 0;
-            let frameTick = 0;
+            const rawAppCode = document.documentElement.outerHTML;
+            scrollContent.textContent = rawAppCode;
+            scrollContent.style.transform = 'translateY(0px)';
 
-            function pumpBootLines() {
-                const batch = 14;
-                for (let i = 0; i < batch && currentLine < totalLines; i++) {
-                    currentLine++;
-                    const div = document.createElement('div');
-                    div.className = 'boot-scroll-line' + (currentLine % 17 === 0 ? ' hi' : '');
-                    const addr = (0x100000 + currentLine * 16).toString(16).toUpperCase();
-                    const tpl = kernelTemplates[currentLine % kernelTemplates.length];
-                    div.textContent = `[0x${addr}] ${String(currentLine).padStart(3, '0')} :: ${tpl}`;
-                    feedEl.appendChild(div);
-                    if (feedEl.children.length > 46) {
-                        feedEl.removeChild(feedEl.firstChild);
-                    }
+            let offsetY = 0;
+            let tick = 0;
+            const speedPxPerFrame = 28;
+
+            function scrollStep() {
+                const maxScroll = Math.max(200, scrollContent.scrollHeight - window.innerHeight + 120);
+                offsetY -= speedPxPerFrame;
+                scrollContent.style.transform = `translateY(${offsetY}px)`;
+
+                if (tick % 3 === 0) {
+                    playRoboticCodeSound(tick);
                 }
+                tick++;
 
-                counterEl.textContent = `LINE ${String(currentLine).padStart(3, '0')} / ${totalLines}`;
-
-                if (frameTick % 2 === 0) {
-                    playRoboticStreamPulse(frameTick);
-                }
-                frameTick++;
-
-                if (currentLine < totalLines) {
-                    bootRafId = requestAnimationFrame(pumpBootLines);
+                if (Math.abs(offsetY) < maxScroll) {
+                    bootRaf = requestAnimationFrame(scrollStep);
                 } else {
                     const t1 = setTimeout(() => {
-                        codePhase.classList.add('fade-out');
-                        boxPhase.classList.add('active');
-                        playEdexBoxRevealSound();
-
-                        let pct = 0;
-                        const barInterval = setInterval(() => {
-                            pct += 10;
-                            barEl.style.width = Math.min(100, pct) + '%';
-                            if (pct >= 100) clearInterval(barInterval);
-                        }, 140);
-                        bootTimers.push(barInterval);
+                        scrollLayer.classList.add('fade-out');
+                        boxLayer.classList.add('active');
+                        playBoxRevealSound();
 
                         const t2 = setTimeout(() => {
-                            finishBootNow();
-                        }, 1750);
+                            bootScreen.classList.add('hidden');
+                        }, 1300);
                         bootTimers.push(t2);
-                    }, 180);
+                    }, 120);
                     bootTimers.push(t1);
                 }
             }
 
-            bootRafId = requestAnimationFrame(pumpBootLines);
-        }
-
-        function finishBootNow() {
-            clearBootTimers();
-            document.getElementById('boot-screen').classList.add('hidden');
+            bootRaf = requestAnimationFrame(scrollStep);
         }
 
         window.addEventListener('DOMContentLoaded', () => {
@@ -1114,11 +943,11 @@ scanNodes(4);</textarea>
             startTelemetry();
             startWaveCanvas();
             updateLineCount();
-            startFullBootSequence();
+            startAppBootSequence();
         });
 
         window.addEventListener('pointerdown', function onceUnlock() {
-            unlockAudioNow();
+            unlockAudio();
             window.removeEventListener('pointerdown', onceUnlock);
         });
 
@@ -1232,7 +1061,7 @@ scanNodes(4);</textarea>
         function startCodeStream() {
             const streamEl = document.getElementById('code-stream');
             const snippets = [
-                "0x004F1A: MOV EAX, [IEREX_KERNEL_PTR]",
+                "0x004F1A: MOV EAX, [IEREX_UI_PTR]",
                 "SYS_CALL -> socket(AF_INET, SOCK_RAW, 0)",
                 "ENCRYPT_BLOCK(AES_256_GCM) :: OK",
                 "mem_alloc(0x7ffe81c0) -> 4096 bytes",
@@ -1327,7 +1156,7 @@ scanNodes(4);</textarea>
             const div = document.createElement('div');
             div.className = 'console-line';
             if (isPrompt) {
-                div.innerHTML = `<span class="prompt-prefix">u0_a194@IEREX:~$</span> ${escapeHtml(text)}`;
+                div.innerHTML = `<span class="prompt-prefix">u0_a194@IEREX.UI:~$</span> ${escapeHtml(text)}`;
             } else {
                 div.textContent = text;
             }
@@ -1352,9 +1181,9 @@ scanNodes(4);</textarea>
                 document.getElementById('termux-editor').value = e.target.result;
                 document.getElementById('active-filename').textContent = file.name;
                 updateLineCount();
-                playEdexBoxRevealSound();
+                playBoxRevealSound();
                 appendConsole(`cat "${file.name}"`, true);
-                appendConsole(`[LOADED] ${file.name} (${file.size} bytes) into IEREX Termux editor.`);
+                appendConsole(`[LOADED] ${file.name} (${file.size} bytes).`);
             };
             reader.readAsText(file);
         }
@@ -1362,7 +1191,7 @@ scanNodes(4);</textarea>
         function runTermuxCode() {
             const code = document.getElementById('termux-editor').value;
             const fname = document.getElementById('active-filename').textContent.toLowerCase();
-            playEdexBoxRevealSound();
+            playBoxRevealSound();
             appendConsole(`./run ${fname}`, true);
 
             if (fname.endsWith('.html') || fname.endsWith('.htm') || code.trim().startsWith('<')) {
@@ -1390,10 +1219,10 @@ scanNodes(4);</textarea>
                     appendConsole('=> ' + String(result));
                 }
                 if (logs.length === 0 && result === undefined) {
-                    appendConsole('[EXIT 0] Execution finished with no stdout.');
+                    appendConsole('[EXIT 0] Execution finished.');
                 }
             } catch (err) {
-                appendConsole('[SYNTAX / RUNTIME ERROR] ' + err.message);
+                appendConsole('[ERROR] ' + err.message);
             }
         }
 
@@ -1403,7 +1232,7 @@ scanNodes(4);</textarea>
             navigator.clipboard?.writeText(editor.value);
             playKeyTypeSound();
             appendConsole('pbcopy < editor_buffer', true);
-            appendConsole('[COPIED] Code copied to clipboard.');
+            appendConsole('[COPIED] Code copied.');
         }
 
         function clearTermuxConsole() {
@@ -1436,11 +1265,11 @@ scanNodes(4);</textarea>
             } else if (lower === 'ls') {
                 appendConsole('script.js   index.html   earth_orbit.bin   notes.txt');
             } else if (lower === 'whoami') {
-                appendConsole('u0_a194 // IEREX-operator');
+                appendConsole('u0_a194 // IEREX.UI-operator');
             } else if (lower === 'date') {
                 appendConsole(new Date().toString());
             } else if (lower === 'reboot') {
-                startFullBootSequence();
+                startAppBootSequence();
             } else {
                 appendConsole(`bash: ${cmd}: command not found (try 'help')`);
             }
