@@ -51,10 +51,11 @@
         }
 
         /* ============================================================
-           BOOT OVERLAY:
-           1) Pure App Source Code Scrolls Upward (No header/footer text)
-           2) Clean Border Box with Uppercase "IEREX.UI"
-           3) Enters Workspace
+           BOOT SEQUENCE (SAFE & VISIBILITY-GUARANTEED):
+           1) Half of the website's own white code scrolls upward
+           2) Shows "ENTERING..." with three dots
+           3) Reveals "IEREX.UI" inside a border box with eDEX-style sound
+           4) Enters the full workspace (and always clears cleanly even if throttled)
            ============================================================ */
         #boot-screen {
             position: fixed;
@@ -65,6 +66,8 @@
             align-items: center;
             justify-content: center;
             padding: 16px;
+            opacity: 1;
+            visibility: visible;
             transition: opacity 0.45s ease, visibility 0.45s ease;
         }
 
@@ -91,15 +94,22 @@
         }
 
         #app-code-scroll-content {
-            font-size: clamp(0.62rem, 1.4vw, 0.74rem);
-            line-height: 1.32;
-            color: #d8d8d8;
+            font-size: clamp(0.62rem, 1.45vw, 0.74rem);
+            line-height: 1.34;
+            color: #ffffff;
             white-space: pre;
             transform: translateY(0px);
             will-change: transform;
         }
 
-        /* Clean Border Box with Uppercase IEREX.UI */
+        #entering-status-line {
+            margin-top: 10px;
+            color: #ffffff;
+            font-weight: 700;
+            letter-spacing: 2px;
+            font-size: 0.78rem;
+        }
+
         #ireks-box-layer {
             opacity: 0;
             transform: scale(0.94);
@@ -580,10 +590,11 @@
 
     <input type="file" id="code-file-loader" accept=".html,.htm,.js,.css,.py,.sh,.txt,.json,.md" style="display:none;" onchange="loadFileIntoTermux(event)">
 
-    <!-- Pure Boot Overlay: Only scrolling app code -> Clean IEREX.UI box -->
+    <!-- BOOT OVERLAY: Half of website's white code scrolls -> ENTERING... -> IEREX.UI box -->
     <div id="boot-screen" onclick="unlockAudio()">
         <div id="app-code-scroll-layer">
             <pre id="app-code-scroll-content"></pre>
+            <div id="entering-status-line"></div>
         </div>
 
         <div id="ireks-box-layer">
@@ -878,13 +889,22 @@ scanNodes(4);</textarea>
             osc.stop(now + 0.028);
         }
 
-        let bootRaf = null;
         let bootTimers = [];
+        let safetyDismissTimer = null;
 
         function clearBootAll() {
-            if (bootRaf) cancelAnimationFrame(bootRaf);
             bootTimers.forEach(t => clearTimeout(t));
             bootTimers = [];
+            if (safetyDismissTimer) {
+                clearTimeout(safetyDismissTimer);
+                safetyDismissTimer = null;
+            }
+        }
+
+        function hideBootScreenNow() {
+            clearBootAll();
+            const bootScreen = document.getElementById('boot-screen');
+            if (bootScreen) bootScreen.classList.add('hidden');
         }
 
         function startAppBootSequence() {
@@ -893,58 +913,75 @@ scanNodes(4);</textarea>
             const bootScreen = document.getElementById('boot-screen');
             const scrollLayer = document.getElementById('app-code-scroll-layer');
             const scrollContent = document.getElementById('app-code-scroll-content');
+            const enteringLine = document.getElementById('entering-status-line');
             const boxLayer = document.getElementById('ireks-box-layer');
 
             bootScreen.classList.remove('hidden');
             scrollLayer.classList.remove('fade-out');
             boxLayer.classList.remove('active');
+            enteringLine.textContent = '';
 
-            const rawAppCode = document.documentElement.outerHTML;
-            scrollContent.textContent = rawAppCode;
+            // Take ~half of the website's own HTML code
+            const fullCodeLines = document.documentElement.outerHTML.split('
+');
+            const halfLines = fullCodeLines.slice(0, Math.max(40, Math.floor(fullCodeLines.length * 0.5))).join('
+');
+            scrollContent.textContent = halfLines;
+            scrollContent.style.transition = 'none';
             scrollContent.style.transform = 'translateY(0px)';
 
-            let offsetY = 0;
-            let tick = 0;
-            const speedPxPerFrame = 28;
+            // Hard safety fallback so it can NEVER remain stuck on a black screen
+            safetyDismissTimer = setTimeout(() => {
+                hideBootScreenNow();
+            }, 3400);
 
-            function scrollStep() {
-                const maxScroll = Math.max(200, scrollContent.scrollHeight - window.innerHeight + 120);
-                offsetY -= speedPxPerFrame;
-                scrollContent.style.transform = `translateY(${offsetY}px)`;
+            const tStart = setTimeout(() => {
+                scrollContent.style.transition = 'transform 1.15s cubic-bezier(0.22, 1, 0.36, 1)';
+                const moveUp = Math.min(460, Math.max(180, Math.floor(window.innerHeight * 0.55)));
+                scrollContent.style.transform = `translateY(-${moveUp}px)`;
+                playRoboticCodeSound(1);
+            }, 80);
+            bootTimers.push(tStart);
 
-                if (tick % 3 === 0) {
-                    playRoboticCodeSound(tick);
-                }
-                tick++;
+            // Show "ENTERING..." with three dots at the end of the code
+            const tEnter = setTimeout(() => {
+                enteringLine.textContent = 'ENTERING...';
+                playRoboticCodeSound(4);
+            }, 1250);
+            bootTimers.push(tEnter);
 
-                if (Math.abs(offsetY) < maxScroll) {
-                    bootRaf = requestAnimationFrame(scrollStep);
-                } else {
-                    const t1 = setTimeout(() => {
-                        scrollLayer.classList.add('fade-out');
-                        boxLayer.classList.add('active');
-                        playBoxRevealSound();
+            // Transition into clean IEREX.UI border box with sound
+            const tBox = setTimeout(() => {
+                scrollLayer.classList.add('fade-out');
+                boxLayer.classList.add('active');
+                playBoxRevealSound();
+            }, 1850);
+            bootTimers.push(tBox);
 
-                        const t2 = setTimeout(() => {
-                            bootScreen.classList.add('hidden');
-                        }, 1300);
-                        bootTimers.push(t2);
-                    }, 120);
-                    bootTimers.push(t1);
-                }
-            }
-
-            bootRaf = requestAnimationFrame(scrollStep);
+            // Enter main workspace
+            const tDone = setTimeout(() => {
+                hideBootScreenNow();
+            }, 2950);
+            bootTimers.push(tDone);
         }
 
-        window.addEventListener('DOMContentLoaded', () => {
+        function initAppOnce() {
+            if (window.__ierexInitialized) return;
+            window.__ierexInitialized = true;
             initEarthGlobe();
             startCodeStream();
             startTelemetry();
             startWaveCanvas();
             updateLineCount();
             startAppBootSequence();
-        });
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initAppOnce);
+        } else {
+            initAppOnce();
+        }
+        window.addEventListener('load', initAppOnce);
 
         window.addEventListener('pointerdown', function onceUnlock() {
             unlockAudio();
@@ -953,6 +990,7 @@ scanNodes(4);</textarea>
 
         function initEarthGlobe() {
             const canvas = document.getElementById('earth-canvas');
+            if (!canvas) return;
             const ctx = canvas.getContext('2d');
             const w = canvas.width;
             const h = canvas.height;
@@ -1060,6 +1098,7 @@ scanNodes(4);</textarea>
 
         function startCodeStream() {
             const streamEl = document.getElementById('code-stream');
+            if (!streamEl) return;
             const snippets = [
                 "0x004F1A: MOV EAX, [IEREX_UI_PTR]",
                 "SYS_CALL -> socket(AF_INET, SOCK_RAW, 0)",
@@ -1111,6 +1150,7 @@ scanNodes(4);</textarea>
 
         function startWaveCanvas() {
             const canvas = document.getElementById('wave-canvas');
+            if (!canvas) return;
             const ctx = canvas.getContext('2d');
             let phase = 0;
 
