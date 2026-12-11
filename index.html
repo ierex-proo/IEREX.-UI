@@ -6,14 +6,14 @@
     <title>IEREX-UI</title>
     <style>
         :root {
-            --bg: #05080a;
-            --panel: rgba(8, 12, 15, 0.94);
-            --border: rgba(215, 228, 232, 0.28);
-            --border-bright: rgba(235, 244, 247, 0.85);
-            --text: #e6eef0;
-            --muted: #7c8d94;
-            --dim: #2b353a;
-            --glow: 0 0 14px rgba(230, 238, 240, 0.25);
+            --bg: #040709;
+            --panel: rgba(7, 11, 14, 0.94);
+            --border: rgba(215, 232, 238, 0.24);
+            --border-bright: rgba(240, 248, 250, 0.88);
+            --text: #e8f1f4;
+            --muted: #788b92;
+            --dim: #242e33;
+            --accent: #ffffff;
         }
 
         * {
@@ -22,6 +22,7 @@
             padding: 0;
             font-family: 'Courier New', Courier, 'Lucida Console', monospace;
             user-select: none;
+            -webkit-tap-highlight-color: transparent;
         }
 
         html, body {
@@ -30,38 +31,26 @@
             min-height: 100vh;
             width: 100%;
             overflow-x: hidden;
-        }
-
-        /* Subtle scanlines like eDEX-UI */
-        body::after {
-            content: "";
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            background: repeating-linear-gradient(
-                to bottom,
-                rgba(255, 255, 255, 0.015) 0px,
-                rgba(255, 255, 255, 0.015) 1px,
-                transparent 1px,
-                transparent 3px
-            );
-            z-index: 9999;
+            background-image:
+                radial-gradient(circle at 50% 35%, rgba(210, 235, 245, 0.035) 0%, transparent 65%),
+                linear-gradient(to bottom, rgba(255,255,255,0.012) 50%, rgba(0,0,0,0.22) 50%);
+            background-size: 100% 100%, 100% 4px;
         }
 
         /* ============================================================
-           STAGE 1-3: EXACT eDEX-UI BOOT SEQUENCE FOR "IEREX-UI"
+           BOOT SEQUENCE OVERLAY (IEREX-UI)
            ============================================================ */
         #boot-overlay {
             position: fixed;
             inset: 0;
-            background: #05080a;
+            background: #040709;
             z-index: 9000;
             display: flex;
             flex-direction: column;
             justify-content: flex-end;
             padding: 18px 22px;
             overflow: hidden;
-            transition: opacity 0.45s ease, visibility 0.45s ease;
+            transition: opacity 0.4s ease, visibility 0.4s ease;
         }
 
         #boot-overlay.hidden {
@@ -70,7 +59,6 @@
             pointer-events: none;
         }
 
-        /* Stage 1: Kernel Boot Log Stream */
         #boot-log-container {
             width: 100%;
             height: 100%;
@@ -80,7 +68,7 @@
             overflow: hidden;
             font-size: clamp(0.62rem, 1.35vw, 0.76rem);
             line-height: 1.38;
-            color: #d4e0e4;
+            color: #d6e4e8;
             letter-spacing: 0.3px;
         }
 
@@ -93,14 +81,13 @@
             word-break: break-all;
         }
 
-        /* Stage 2: Glitch -> Clean Border Box "IEREX-UI" */
         #logo-stage {
             position: fixed;
             inset: 0;
             display: none;
             align-items: center;
             justify-content: center;
-            background: #05080a;
+            background: #040709;
             z-index: 9010;
         }
 
@@ -109,23 +96,22 @@
         }
 
         .edex-logo-box {
-            padding: 18px 34px;
+            padding: 20px 38px;
             border: 2px solid transparent;
             position: relative;
             transition: border-color 0.25s ease, box-shadow 0.25s ease;
         }
 
         .edex-logo-box.boxed {
-            border-color: #e6eef0;
-            box-shadow: 0 0 24px rgba(230, 238, 240, 0.18), inset 0 0 14px rgba(230, 238, 240, 0.06);
+            border-color: #eef6f8;
+            box-shadow: 0 0 28px rgba(238, 246, 248, 0.2), inset 0 0 16px rgba(238, 246, 248, 0.07);
         }
 
         .edex-logo-text {
-            font-size: clamp(2.1rem, 6.5vw, 3.6rem);
+            font-size: clamp(2.2rem, 6.8vw, 3.8rem);
             font-weight: 700;
-            letter-spacing: 6px;
-            color: #e6eef0;
-            position: relative;
+            letter-spacing: 7px;
+            color: #eef6f8;
         }
 
         .edex-logo-text.glitching {
@@ -134,17 +120,17 @@
 
         @keyframes edexGlitch {
             0% {
-                text-shadow: 3px 0 #ffffff, -3px 0 #7c8d94;
+                text-shadow: 3px 0 #ffffff, -3px 0 #788b92;
                 transform: skewX(-6deg) translate(-2px, 1px);
                 clip-path: inset(12% 0 45% 0);
             }
             33% {
-                text-shadow: -4px 0 #ffffff, 3px 0 #7c8d94;
+                text-shadow: -4px 0 #ffffff, 3px 0 #788b92;
                 transform: skewX(8deg) translate(3px, -1px);
                 clip-path: inset(48% 0 18% 0);
             }
             66% {
-                text-shadow: 2px 0 #ffffff, -2px 0 #7c8d94;
+                text-shadow: 2px 0 #ffffff, -2px 0 #788b92;
                 transform: skewX(-4deg) translate(-1px, 0);
                 clip-path: inset(25% 0 30% 0);
             }
@@ -155,14 +141,13 @@
             }
         }
 
-        /* Stage 3: Center Terminal Frame Expanding + "Welcome back, IEREX" */
         #welcome-stage {
             position: fixed;
             inset: 0;
             display: none;
             align-items: center;
             justify-content: center;
-            background: #05080a;
+            background: #040709;
             z-index: 9020;
             padding: 20px;
         }
@@ -174,12 +159,12 @@
         .welcome-frame {
             width: min(640px, 92vw);
             height: 2px;
-            border: 1px solid rgba(230, 238, 240, 0.55);
+            border: 1px solid rgba(238, 246, 248, 0.6);
             display: flex;
             align-items: center;
             justify-content: center;
             overflow: hidden;
-            background: rgba(8, 12, 15, 0.9);
+            background: rgba(7, 11, 14, 0.92);
             transition: height 0.42s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
@@ -190,7 +175,7 @@
         .welcome-msg {
             opacity: 0;
             font-size: clamp(1rem, 2.8vw, 1.35rem);
-            color: #c7d4d8;
+            color: #c8d7dc;
             letter-spacing: 1px;
             transition: opacity 0.3s ease;
         }
@@ -205,11 +190,11 @@
         }
 
         /* ============================================================
-           STAGE 4: FULL eDEX-UI MONOCHROME WORKSPACE ("IEREX-UI")
+           MAIN WORKSPACE ("IEREX-UI" — REFINED eDEX LAYOUT)
            ============================================================ */
         #workspace {
             opacity: 0;
-            transition: opacity 0.5s ease;
+            transition: opacity 0.45s ease;
             display: flex;
             flex-direction: column;
             min-height: 100vh;
@@ -221,51 +206,76 @@
             opacity: 1;
         }
 
-        /* Top Status Bar */
+        /* Polished Top Status Header */
         .top-bar {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-bottom: 1px solid var(--border);
-            padding: 4px 10px;
-            font-size: 0.72rem;
-            letter-spacing: 1.5px;
+            background: var(--panel);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            font-size: 0.7rem;
+            letter-spacing: 1.4px;
             color: var(--muted);
         }
 
-        .top-bar .brand-title {
+        .brand-cluster {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #ffffff;
+            box-shadow: 0 0 8px #ffffff;
+        }
+
+        .brand-title {
             color: #ffffff;
             font-weight: 700;
-            font-size: 0.85rem;
-            letter-spacing: 3px;
+            font-size: 0.88rem;
+            letter-spacing: 3.5px;
+        }
+
+        .brand-tag {
+            font-size: 0.6rem;
+            padding: 1px 6px;
+            border: 1px solid var(--border);
+            color: var(--text);
+            letter-spacing: 1px;
         }
 
         .top-controls {
             display: flex;
-            gap: 8px;
+            gap: 6px;
             align-items: center;
         }
 
         .mini-btn {
-            background: transparent;
+            background: rgba(10, 16, 20, 0.85);
             border: 1px solid var(--border);
             color: var(--text);
-            padding: 3px 8px;
-            font-size: 0.68rem;
+            padding: 4px 9px;
+            font-size: 0.65rem;
             cursor: pointer;
             letter-spacing: 1px;
+            transition: all 0.14s ease;
         }
 
         .mini-btn:hover, .mini-btn.active {
-            background: #e6eef0;
-            color: #05080a;
+            background: #eef6f8;
+            color: #040709;
+            border-color: #eef6f8;
             font-weight: 700;
         }
 
-        /* Upper 3-Column eDEX Layout */
+        /* 3-Column eDEX Grid */
         .main-columns {
             display: grid;
-            grid-template-columns: 270px 1fr 290px;
+            grid-template-columns: 276px 1fr 280px;
             gap: 8px;
             flex: 1;
         }
@@ -276,14 +286,16 @@
             position: relative;
             display: flex;
             flex-direction: column;
-            padding: 8px;
+            padding: 9px;
+            box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.45);
         }
 
+        /* Corner brackets on panels */
         .panel::before, .panel::after {
             content: "";
             position: absolute;
-            width: 7px;
-            height: 7px;
+            width: 8px;
+            height: 8px;
             border-color: var(--border-bright);
             border-style: solid;
             pointer-events: none;
@@ -304,11 +316,12 @@
         .sec-head {
             display: flex;
             justify-content: space-between;
-            font-size: 0.66rem;
+            align-items: center;
+            font-size: 0.64rem;
             letter-spacing: 1.5px;
             color: var(--muted);
             border-bottom: 1px solid var(--dim);
-            padding-bottom: 4px;
+            padding-bottom: 5px;
             margin-bottom: 8px;
         }
 
@@ -316,20 +329,42 @@
             color: var(--text);
         }
 
-        /* Left Column: Clock + System Info + CPU/RAM */
+        /* LEFT COLUMN: Top Dotted Globe + Bottom System/Clock */
         .left-col {
             display: flex;
             flex-direction: column;
             gap: 8px;
         }
 
+        .globe-card {
+            align-items: center;
+        }
+
+        #earth-canvas {
+            width: 196px;
+            height: 196px;
+            display: block;
+            margin: 2px auto 4px;
+        }
+
+        .globe-meta {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.58rem;
+            color: var(--muted);
+            border-top: 1px solid var(--dim);
+            padding-top: 5px;
+            letter-spacing: 0.8px;
+        }
+
         .clock-display {
-            font-size: 2.1rem;
+            font-size: 1.95rem;
             font-weight: 700;
             letter-spacing: 3px;
             color: #ffffff;
             text-align: center;
-            padding: 6px 0;
+            padding: 2px 0 6px;
         }
 
         .sys-meta-grid {
@@ -337,50 +372,52 @@
             grid-template-columns: repeat(3, 1fr);
             gap: 4px;
             text-align: center;
-            font-size: 0.65rem;
+            font-size: 0.64rem;
             border-top: 1px solid var(--dim);
-            padding-top: 6px;
+            border-bottom: 1px solid var(--dim);
+            padding: 6px 0;
+            margin-bottom: 8px;
         }
 
         .sys-meta-grid span {
             color: var(--muted);
             display: block;
-            font-size: 0.58rem;
+            font-size: 0.56rem;
         }
 
         .metric-row {
-            margin-bottom: 8px;
+            margin-bottom: 7px;
         }
 
         .metric-label {
             display: flex;
             justify-content: space-between;
-            font-size: 0.68rem;
+            font-size: 0.65rem;
             margin-bottom: 3px;
         }
 
         .bar-track {
             width: 100%;
             height: 5px;
-            background: #131a1f;
+            background: #10171c;
             border: 1px solid var(--dim);
         }
 
         .bar-fill {
             height: 100%;
-            background: #e6eef0;
-            transition: width 0.4s ease;
+            background: #eef6f8;
+            transition: width 0.35s ease;
         }
 
         #cpu-wave {
             width: 100%;
-            height: 56px;
+            height: 46px;
             border: 1px solid var(--dim);
             margin-top: 4px;
             display: block;
         }
 
-        /* Center Column: Main Shell Tabs + Interactive Terminal + Code Runner */
+        /* CENTER COLUMN: Main Shell + Code Editor + Audio/REC Telemetry */
         .center-col {
             display: flex;
             flex-direction: column;
@@ -396,21 +433,22 @@
         .shell-tabs {
             display: flex;
             border-bottom: 1px solid var(--border);
-            background: #080d10;
+            background: #060a0d;
         }
 
         .shell-tab {
-            padding: 6px 14px;
-            font-size: 0.68rem;
-            letter-spacing: 1px;
+            padding: 7px 14px;
+            font-size: 0.66rem;
+            letter-spacing: 1.2px;
             border-right: 1px solid var(--dim);
             color: var(--muted);
             cursor: pointer;
+            transition: all 0.14s ease;
         }
 
         .shell-tab.active {
-            background: #e6eef0;
-            color: #05080a;
+            background: #eef6f8;
+            color: #040709;
             font-weight: 700;
         }
 
@@ -420,15 +458,15 @@
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            min-height: 220px;
+            min-height: 230px;
             font-size: 0.78rem;
-            line-height: 1.48;
+            line-height: 1.5;
         }
 
         .term-output {
             flex: 1;
             overflow-y: auto;
-            max-height: 230px;
+            max-height: 255px;
             user-select: text;
         }
 
@@ -461,7 +499,6 @@
             user-select: text;
         }
 
-        /* Code Editor Tab View */
         .editor-view {
             display: none;
             flex-direction: column;
@@ -478,14 +515,15 @@
             display: flex;
             gap: 6px;
             flex-wrap: wrap;
+            align-items: center;
         }
 
         .code-textarea {
             flex: 1;
             width: 100%;
-            min-height: 170px;
-            background: #030608;
-            color: #e6eef0;
+            min-height: 185px;
+            background: #030507;
+            color: #e8f1f4;
             border: 1px solid var(--dim);
             padding: 8px;
             font-size: 0.78rem;
@@ -494,7 +532,7 @@
             user-select: text;
         }
 
-        /* Right Column: Network Status + 3D Earth Globe */
+        /* RIGHT COLUMN: Network + Audio / REC Monitor + Filesystem */
         .right-col {
             display: flex;
             flex-direction: column;
@@ -505,87 +543,81 @@
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 4px;
-            font-size: 0.65rem;
+            font-size: 0.64rem;
             text-align: center;
         }
 
         .net-grid span {
             display: block;
             color: var(--muted);
+            font-size: 0.56rem;
+        }
+
+        .rec-status-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.62rem;
+            margin-bottom: 6px;
+        }
+
+        .rec-pill {
+            padding: 2px 7px;
+            border: 1px solid var(--border);
+            letter-spacing: 1px;
             font-size: 0.58rem;
         }
 
-        .globe-wrap {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
+        .rec-pill.active {
+            background: #eef6f8;
+            color: #040709;
+            font-weight: 700;
         }
 
-        #earth-canvas {
-            width: 210px;
-            height: 210px;
+        #audio-spectrum {
+            width: 100%;
+            height: 44px;
+            border: 1px solid var(--dim);
             display: block;
-        }
-
-        /* Bottom Section: File Explorer + On-Screen eDEX Keyboard */
-        .bottom-dock {
-            display: grid;
-            grid-template-columns: 360px 1fr;
-            gap: 8px;
         }
 
         .file-grid {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 8px;
-            padding-top: 4px;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 6px;
+            padding-top: 2px;
         }
 
         .file-item {
             display: flex;
-            flex-direction: column;
             align-items: center;
-            justify-content: center;
-            padding: 8px 4px;
-            border: 1px solid transparent;
+            gap: 8px;
+            padding: 6px 7px;
+            border: 1px solid var(--dim);
+            background: rgba(11, 17, 21, 0.75);
             cursor: pointer;
-            text-align: center;
             font-size: 0.64rem;
             color: var(--text);
+            transition: all 0.14s ease;
         }
 
         .file-item:hover {
             border-color: var(--border-bright);
-            background: rgba(230, 238, 240, 0.08);
+            background: rgba(238, 246, 248, 0.1);
         }
 
-        .file-icon {
-            width: 28px;
-            height: 22px;
+        .file-badge {
+            min-width: 28px;
+            height: 20px;
             border: 1px solid var(--text);
-            margin-bottom: 5px;
-            position: relative;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 0.55rem;
+            font-size: 0.54rem;
+            font-weight: 700;
         }
 
-        .file-icon.folder::before {
-            content: "";
-            position: absolute;
-            top: -4px;
-            left: -1px;
-            width: 12px;
-            height: 3px;
-            border: 1px solid var(--text);
-            border-bottom: none;
-            background: var(--bg);
-        }
-
-        /* On-Screen Keyboard (like eDEX-UI bottom right) */
+        /* BOTTOM ON-SCREEN KEYBOARD */
         .keyboard-panel {
             display: flex;
             flex-direction: column;
@@ -601,28 +633,28 @@
 
         .kb-key {
             flex: 1;
-            min-width: 24px;
-            height: 28px;
+            min-width: 22px;
+            height: 27px;
             border: 1px solid var(--border);
-            background: rgba(12, 18, 22, 0.9);
+            background: rgba(11, 17, 21, 0.92);
             color: var(--text);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 0.68rem;
+            font-size: 0.66rem;
             cursor: pointer;
             transition: background 0.08s, color 0.08s;
         }
 
         .kb-key:active, .kb-key.pressed {
-            background: #e6eef0;
-            color: #05080a;
+            background: #eef6f8;
+            color: #040709;
             font-weight: 700;
         }
 
         .kb-key.wide {
             flex: 1.7;
-            font-size: 0.6rem;
+            font-size: 0.58rem;
         }
 
         .kb-key.space {
@@ -634,8 +666,8 @@
             display: none;
             position: fixed;
             inset: 16px;
-            background: #05080a;
-            border: 2px solid #e6eef0;
+            background: #040709;
+            border: 2px solid #eef6f8;
             z-index: 9500;
             flex-direction: column;
         }
@@ -649,7 +681,7 @@
             justify-content: space-between;
             align-items: center;
             padding: 8px 12px;
-            border-bottom: 1px solid #e6eef0;
+            border-bottom: 1px solid #eef6f8;
             font-size: 0.74rem;
         }
 
@@ -664,9 +696,6 @@
             .main-columns {
                 grid-template-columns: 1fr;
             }
-            .bottom-dock {
-                grid-template-columns: 1fr;
-            }
         }
     </style>
 </head>
@@ -675,20 +704,17 @@
     <input type="file" id="device-file-input" accept=".html,.htm,.js,.css,.py,.sh,.txt,.json,.md" style="display:none;" onchange="handleDeviceFile(event)">
 
     <!-- ============================================================
-         BOOT OVERLAY: Exact eDEX-UI Opening Sequence for "IEREX-UI"
+         BOOT OVERLAY: IEREX-UI
          ============================================================ -->
     <div id="boot-overlay" onclick="unlockAudio()">
-        <!-- Stage 1: Kernel Boot Log Stream -->
         <div id="boot-log-container"></div>
 
-        <!-- Stage 2: Glitch -> Border Box "IEREX-UI" -->
         <div id="logo-stage">
             <div class="edex-logo-box" id="edex-logo-box">
                 <div class="edex-logo-text" id="edex-logo-text">IEREX-UI</div>
             </div>
         </div>
 
-        <!-- Stage 3: Center Terminal Frame + "Welcome back, IEREX" -->
         <div id="welcome-stage">
             <div class="welcome-frame" id="welcome-frame">
                 <div class="welcome-msg" id="welcome-msg">Welcome back, <strong>IEREX</strong></div>
@@ -701,30 +727,43 @@
          ============================================================ -->
     <div id="workspace">
         <div class="top-bar">
-            <span>PANEL // SYSTEM</span>
-            <span class="brand-title">IEREX-UI // TERMINAL</span>
+            <div class="brand-cluster">
+                <span class="status-dot"></span>
+                <span class="brand-title">IEREX-UI</span>
+                <span class="brand-tag">EDEX // v2.3</span>
+            </div>
             <div class="top-controls">
                 <button class="mini-btn active" id="sfx-btn" onclick="toggleSfx()">SFX: ON</button>
+                <button class="mini-btn" id="rec-btn" onclick="toggleRecMonitor()">REC: STANDBY</button>
                 <button class="mini-btn" onclick="runBootSequence()">REBOOT</button>
             </div>
         </div>
 
         <div class="main-columns">
-            <!-- LEFT: Clock, System Specs, CPU/RAM -->
+            <!-- LEFT COLUMN: Top Dotted Earth Globe + Bottom System/Clock -->
             <div class="left-col">
-                <div class="panel">
-                    <div class="clock-display" id="clock-display">00:00:00</div>
-                    <div class="sys-meta-grid">
-                        <div><span>DATE</span><b id="date-display">DEC 11</b></div>
-                        <div><span>UPTIME</span><b id="uptime-display">0:00:00</b></div>
-                        <div><span>TYPE</span><b>IEREX-OS</b></div>
+                <div class="panel globe-card">
+                    <div class="sec-head" style="width:100%;">
+                        <strong>WORLD VIEW</strong>
+                        <span>DOT MATRIX</span>
+                    </div>
+                    <canvas id="earth-canvas" width="220" height="220"></canvas>
+                    <div class="globe-meta">
+                        <span>SAT-LINK: ACTIVE</span>
+                        <span>LAT/LON: 10.0N 76.3E</span>
                     </div>
                 </div>
 
                 <div class="panel" style="flex:1;">
                     <div class="sec-head">
-                        <strong>SYSTEM</strong>
-                        <span>KERNEL 6.8 // IEREX</span>
+                        <strong>SYSTEM MONITOR</strong>
+                        <span>IEREX-OS</span>
+                    </div>
+                    <div class="clock-display" id="clock-display">00:00:00</div>
+                    <div class="sys-meta-grid">
+                        <div><span>DATE</span><b id="date-display">DEC 11</b></div>
+                        <div><span>UPTIME</span><b id="uptime-display">0:00:00</b></div>
+                        <div><span>KERNEL</span><b>6.8-IRX</b></div>
                     </div>
                     <div class="metric-row">
                         <div class="metric-label"><span>CPU USAGE</span><span id="cpu-pct">24%</span></div>
@@ -734,15 +773,11 @@
                         <div class="metric-label"><span>MEMORY</span><span id="ram-pct">48%</span></div>
                         <div class="bar-track"><div class="bar-fill" id="ram-bar" style="width:48%"></div></div>
                     </div>
-                    <div class="metric-row">
-                        <div class="metric-label"><span>SWAP / CACHE</span><span id="swap-pct">12%</span></div>
-                        <div class="bar-track"><div class="bar-fill" id="swap-bar" style="width:12%"></div></div>
-                    </div>
-                    <canvas id="cpu-wave" width="250" height="56"></canvas>
+                    <canvas id="cpu-wave" width="250" height="46"></canvas>
                 </div>
             </div>
 
-            <!-- CENTER: Main Shell + Code Runner -->
+            <!-- CENTER COLUMN: Main Shell & Code Editor -->
             <div class="center-col">
                 <div class="panel terminal-panel">
                     <div class="shell-tabs">
@@ -751,11 +786,10 @@
                         <div class="shell-tab" onclick="triggerDeviceFile()">OPEN FILE</div>
                     </div>
 
-                    <!-- Terminal View -->
                     <div class="terminal-body" id="view-shell">
                         <div class="term-output" id="term-output">
-                            <div class="term-line">Welcome to IEREX-UI v2.2.8 - Electron v11.2.3</div>
-                            <div class="term-line">Type <strong>help</strong> for commands, or switch to <strong>CODE EDITOR</strong> to run code.</div>
+                            <div class="term-line">IEREX-UI v2.3.0 — eDEX Monochrome Interface Initialized</div>
+                            <div class="term-line">Type <strong>help</strong> for shell commands, <strong>rec</strong> for REC audio tone, or open <strong>CODE EDITOR</strong>.</div>
                         </div>
                         <div class="term-input-line">
                             <span class="term-prompt">ierex@system:~$</span>
@@ -763,29 +797,28 @@
                         </div>
                     </div>
 
-                    <!-- Code Editor View -->
                     <div class="editor-view" id="view-editor">
                         <div class="editor-actions">
                             <button class="mini-btn" onclick="triggerDeviceFile()">LOAD FILE</button>
                             <button class="mini-btn active" onclick="executeEditorCode()">RUN CODE</button>
                             <button class="mini-btn" onclick="copyEditorCode()">COPY</button>
-                            <span style="font-size:0.68rem; color:var(--muted); margin-left:auto;" id="editor-file-label">script.js</span>
+                            <span style="font-size:0.65rem; color:var(--muted); margin-left:auto;" id="editor-file-label">script.js</span>
                         </div>
                         <textarea class="code-textarea" id="code-editor" spellcheck="false" oninput="playKeyClick()">// IEREX-UI Code Workspace
-const system = "IEREX-UI";
+const ui = "IEREX-UI";
 for (let i = 1; i <= 3; i++) {
-    console.log(`[${system}] Module_0${i} -> ONLINE`);
+    console.log(`[${ui}] Subsystem_0${i} -> READY`);
 }</textarea>
                     </div>
                 </div>
             </div>
 
-            <!-- RIGHT: Network Status + 3D Wireframe Globe -->
+            <!-- RIGHT COLUMN: Network + REC / SFX Synth + Filesystem -->
             <div class="right-col">
                 <div class="panel">
                     <div class="sec-head">
-                        <strong>NETWORK STATUS</strong>
-                        <span>INTERFACE: ETH0</span>
+                        <strong>NETWORK</strong>
+                        <span>ETH0 // LINK</span>
                     </div>
                     <div class="net-grid">
                         <div><span>STATE</span><b>ONLINE</b></div>
@@ -794,45 +827,55 @@ for (let i = 1; i <= 3; i++) {
                     </div>
                 </div>
 
-                <div class="panel globe-wrap">
-                    <div class="sec-head" style="width:100%;">
-                        <strong>WORLD VIEW</strong>
-                        <span>GLOBAL NETWORK</span>
+                <div class="panel">
+                    <div class="sec-head">
+                        <strong>AUDIO / REC BUS</strong>
+                        <span id="rec-timer">00:00</span>
                     </div>
-                    <canvas id="earth-canvas" width="220" height="220"></canvas>
+                    <div class="rec-status-row">
+                        <span id="rec-label" style="color:var(--muted);">SYNTH & REC SOUND</span>
+                        <button class="mini-btn" id="rec-pulse-btn" onclick="triggerRecSound()">REC SOUND</button>
+                    </div>
+                    <canvas id="audio-spectrum" width="250" height="44"></canvas>
+                </div>
+
+                <div class="panel" style="flex:1;">
+                    <div class="sec-head">
+                        <strong>FILESYSTEM</strong>
+                        <span>/home/ierex</span>
+                    </div>
+                    <div class="file-grid">
+                        <div class="file-item" onclick="openVirtualFile('index.html')">
+                            <div class="file-badge">HTML</div>
+                            <span>index.html</span>
+                        </div>
+                        <div class="file-item" onclick="openVirtualFile('kernel.js')">
+                            <div class="file-badge">JS</div>
+                            <span>kernel.js</span>
+                        </div>
+                        <div class="file-item" onclick="openVirtualFile('ierex_core.sys')">
+                            <div class="file-badge">SYS</div>
+                            <span>ierex_core.sys</span>
+                        </div>
+                        <div class="file-item" onclick="openVirtualFile('notes.md')">
+                            <div class="file-badge">MD</div>
+                            <span>notes.md</span>
+                        </div>
+                        <div class="file-item" onclick="triggerDeviceFile()">
+                            <div class="file-badge">DIR</div>
+                            <span>Open Device</span>
+                        </div>
+                        <div class="file-item" onclick="runBootSequence()">
+                            <div class="file-badge">SH</div>
+                            <span>reboot.sh</span>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
 
-        <!-- BOTTOM: Filesystem + On-Screen Keyboard -->
-        <div class="bottom-dock">
-            <div class="panel">
-                <div class="sec-head">
-                    <strong>FILESYSTEM</strong>
-                    <span>/home/ierex</span>
-                </div>
-                <div class="file-grid">
-                    <div class="file-item" onclick="openVirtualFile('index.html')">
-                        <div class="file-icon">HTML</div>
-                        <span>index.html</span>
-                    </div>
-                    <div class="file-item" onclick="openVirtualFile('kernel.js')">
-                        <div class="file-icon">JS</div>
-                        <span>kernel.js</span>
-                    </div>
-                    <div class="file-item" onclick="triggerDeviceFile()">
-                        <div class="file-icon folder">DIR</div>
-                        <span>Open Device</span>
-                    </div>
-                    <div class="file-item" onclick="runBootSequence()">
-                        <div class="file-icon">SYS</div>
-                        <span>reboot.sh</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="panel keyboard-panel" id="virtual-keyboard"></div>
-        </div>
+        <!-- BOTTOM ON-SCREEN KEYBOARD -->
+        <div class="panel keyboard-panel" id="virtual-keyboard"></div>
     </div>
 
     <!-- Live HTML Sandbox Modal -->
@@ -846,10 +889,13 @@ for (let i = 1; i <= 3; i++) {
 
     <script>
         /* ============================================================
-           WEB AUDIO SYNTHESIZER (Replicating the eDEX-UI Boot & Key SFX)
+           WEB AUDIO SYNTHESIZER (Entry, Boot, Logo Glitch, REC & Key SFX)
            ============================================================ */
         let audioCtx = null;
         let sfxEnabled = true;
+        let recActive = false;
+        let recSeconds = 0;
+        let recInterval = null;
 
         function getAudioCtx() {
             if (!sfxEnabled) return null;
@@ -864,7 +910,10 @@ for (let i = 1; i <= 3; i++) {
         }
 
         function unlockAudio() {
-            getAudioCtx();
+            const ctx = getAudioCtx();
+            if (ctx && ctx.state === 'running') {
+                playEnterSound();
+            }
         }
 
         function toggleSfx() {
@@ -875,7 +924,83 @@ for (let i = 1; i <= 3; i++) {
             if (sfxEnabled) playKeyClick();
         }
 
-        // Fast rhythmic robotic tick during kernel boot lines
+        // Entry / Wake-up sound when entering or tapping the interface
+        function playEnterSound() {
+            const ctx = getAudioCtx();
+            if (!ctx || ctx.state !== 'running') return;
+            const now = ctx.currentTime;
+            const notes = [330, 440, 660];
+            notes.forEach((freq, idx) => {
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, now + idx * 0.045);
+                gain.gain.setValueAtTime(0.001, now + idx * 0.045);
+                gain.gain.linearRampToValueAtTime(0.065, now + idx * 0.045 + 0.012);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.045 + 0.16);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(now + idx * 0.045);
+                osc.stop(now + idx * 0.045 + 0.17);
+            });
+        }
+
+        // Dedicated REC sound effect (dual-tone record arming chirp)
+        function playRecSound() {
+            const ctx = getAudioCtx();
+            if (!ctx || ctx.state !== 'running') return;
+            const now = ctx.currentTime;
+
+            [880, 1320].forEach((f, i) => {
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'square';
+                osc.frequency.setValueAtTime(f, now + i * 0.075);
+                gain.gain.setValueAtTime(0.001, now + i * 0.075);
+                gain.gain.linearRampToValueAtTime(0.055, now + i * 0.075 + 0.008);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.075 + 0.065);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(now + i * 0.075);
+                osc.stop(now + i * 0.075 + 0.07);
+            });
+        }
+
+        function triggerRecSound() {
+            recActive = !recActive;
+            const topBtn = document.getElementById('rec-btn');
+            const pulseBtn = document.getElementById('rec-pulse-btn');
+            const label = document.getElementById('rec-label');
+            const timerEl = document.getElementById('rec-timer');
+
+            playRecSound();
+
+            if (recActive) {
+                topBtn.textContent = 'REC: ON';
+                topBtn.classList.add('active');
+                pulseBtn.classList.add('active');
+                label.textContent = 'RECORDING SIGNAL...';
+                label.style.color = '#ffffff';
+                appendTerm('[AUDIO/REC] Record sound triggered — signal capture armed.');
+
+                clearInterval(recInterval);
+                recInterval = setInterval(() => {
+                    recSeconds++;
+                    const mm = String(Math.floor(recSeconds / 60)).padStart(2, '0');
+                    const ss = String(recSeconds % 60).padStart(2, '0');
+                    timerEl.textContent = `${mm}:${ss}`;
+                }, 1000);
+            } else {
+                topBtn.textContent = 'REC: STANDBY';
+                topBtn.classList.remove('active');
+                pulseBtn.classList.remove('active');
+                label.textContent = 'SYNTH & REC SOUND';
+                label.style.color = 'var(--muted)';
+                clearInterval(recInterval);
+                appendTerm('[AUDIO/REC] Recording standby.');
+            }
+        }
+
         function playBootTick(idx) {
             const ctx = getAudioCtx();
             if (!ctx || ctx.state !== 'running') return;
@@ -897,13 +1022,11 @@ for (let i = 1; i <= 3; i++) {
             osc.stop(now + 0.026);
         }
 
-        // Digital glitch + futuristic chime when "IEREX-UI" logo appears
         function playLogoGlitchSound() {
             const ctx = getAudioCtx();
             if (!ctx || ctx.state !== 'running') return;
             const now = ctx.currentTime;
 
-            // Glitch sweep
             const osc1 = ctx.createOscillator();
             const g1 = ctx.createGain();
             osc1.type = 'sawtooth';
@@ -920,7 +1043,6 @@ for (let i = 1; i <= 3; i++) {
             osc1.start(now);
             osc1.stop(now + 0.37);
 
-            // Clean futuristic bell chord when border box locks in
             [523.25, 783.99, 1046.5].forEach((freq, i) => {
                 const o = ctx.createOscillator();
                 const g = ctx.createGain();
@@ -936,7 +1058,6 @@ for (let i = 1; i <= 3; i++) {
             });
         }
 
-        // Panel expansion whoosh + keyboard cascade sound
         function playPanelExpandSound() {
             const ctx = getAudioCtx();
             if (!ctx || ctx.state !== 'running') return;
@@ -978,7 +1099,7 @@ for (let i = 1; i <= 3; i++) {
         }
 
         /* ============================================================
-           EXACT eDEX-UI KERNEL BOOT LINES (Customized for IEREX-UI)
+           BOOT SEQUENCE FOR "IEREX-UI"
            ============================================================ */
         const EDEX_BOOT_LINES = [
             "Welcome to IEREX-UI!",
@@ -990,7 +1111,7 @@ for (let i = 1; i <= 3; i++) {
             "TSC Deadline Timer supported and enabled",
             "IEREXACPICPU: ProcessorId=1 LocalApicId=0 Enabled",
             "IEREXACPICPU: ProcessorId=2 LocalApicId=2 Enabled",
-            "IREXACPICPU: ProcessorId=3 LocalApicId=1 Enabled",
+            "IEREXACPICPU: ProcessorId=3 LocalApicId=1 Enabled",
             "IEREXACPICPU: ProcessorId=4 LocalApicId=3 Enabled",
             "calling mpo_policy_init for TMSafetyNet",
             "Security policy loaded: Safety net for Rollback (TMSafetyNet)",
@@ -1040,8 +1161,8 @@ for (let i = 1; i <= 3; i++) {
             "NTFS driver 3.10 [Flags: R/W].",
             "NTFS volume name BOOTCAMP, version 3.1.",
             "vmx_init: processor supports syscall/sysret",
-            "IEREX-UI: initializing monochrome HUD modules...",
-            "IEREX-UI: mounting virtual terminal & 3D telemetry...",
+            "IEREX-UI: initializing dot-matrix globe & audio bus...",
+            "IEREX-UI: mounting terminal & filesystem...",
             "Boot Complete."
         ];
 
@@ -1070,7 +1191,6 @@ for (let i = 1; i <= 3; i++) {
             const welcomeMsg = document.getElementById('welcome-msg');
             const workspace = document.getElementById('workspace');
 
-            // Reset all stages
             overlay.classList.remove('hidden');
             logBox.classList.remove('hidden');
             logBox.innerHTML = '';
@@ -1082,7 +1202,8 @@ for (let i = 1; i <= 3; i++) {
             welcomeMsg.classList.remove('visible');
             workspace.classList.remove('visible');
 
-            // STAGE 1: Stream all kernel boot lines (~3.2 seconds)
+            playEnterSound();
+
             let lineIdx = 0;
             bootInterval = setInterval(() => {
                 if (lineIdx < EDEX_BOOT_LINES.length) {
@@ -1097,7 +1218,6 @@ for (let i = 1; i <= 3; i++) {
                     clearInterval(bootInterval);
                     bootInterval = null;
 
-                    // STAGE 2: Glitch "IEREX-UI" -> Clean Border Box
                     const t1 = setTimeout(() => {
                         logBox.classList.add('hidden');
                         logoStage.classList.add('active');
@@ -1110,7 +1230,6 @@ for (let i = 1; i <= 3; i++) {
                         }, 480);
                         bootTimers.push(t2);
 
-                        // STAGE 3: Expand Terminal Frame + "Welcome back, IEREX"
                         const t3 = setTimeout(() => {
                             logoStage.classList.remove('active');
                             welcomeStage.classList.add('active');
@@ -1125,12 +1244,11 @@ for (let i = 1; i <= 3; i++) {
                             }, 320);
                             bootTimers.push(t4);
 
-                            // STAGE 4: Reveal Full IEREX-UI Workspace
                             const t5 = setTimeout(() => {
                                 welcomeStage.classList.remove('active');
                                 overlay.classList.add('hidden');
                                 workspace.classList.add('visible');
-                                playPanelExpandSound();
+                                playEnterSound();
                             }, 1350);
                             bootTimers.push(t5);
 
@@ -1140,11 +1258,11 @@ for (let i = 1; i <= 3; i++) {
                     }, 220);
                     bootTimers.push(t1);
                 }
-            }, 48);
+            }, 46);
         }
 
         /* ============================================================
-           WORKSPACE MODULES (Clock, Wave, 3D Globe, Keyboard, Shell)
+           WORKSPACE MODULES
            ============================================================ */
         function buildVirtualKeyboard() {
             const kb = document.getElementById('virtual-keyboard');
@@ -1226,11 +1344,11 @@ for (let i = 1; i <= 3; i++) {
             let t = 0;
             function loop() {
                 ctx.clearRect(0, 0, c.width, c.height);
-                ctx.strokeStyle = '#e6eef0';
+                ctx.strokeStyle = '#eef6f8';
                 ctx.lineWidth = 1.3;
                 ctx.beginPath();
                 for (let x = 0; x < c.width; x++) {
-                    const y = c.height / 2 + Math.sin(x * 0.06 + t) * 14 * Math.sin(x * 0.015);
+                    const y = c.height / 2 + Math.sin(x * 0.06 + t) * 12 * Math.sin(x * 0.015);
                     if (x === 0) ctx.moveTo(x, y);
                     else ctx.lineTo(x, y);
                 }
@@ -1241,77 +1359,149 @@ for (let i = 1; i <= 3; i++) {
             loop();
         }
 
+        function startAudioSpectrum() {
+            const c = document.getElementById('audio-spectrum');
+            const ctx = c.getContext('2d');
+            const bars = 28;
+            let phase = 0;
+            function loop() {
+                ctx.clearRect(0, 0, c.width, c.height);
+                const gap = c.width / bars;
+                for (let i = 0; i < bars; i++) {
+                    const amp = recActive
+                        ? (0.35 + 0.65 * Math.abs(Math.sin(phase * 1.9 + i * 0.45)))
+                        : (0.12 + 0.22 * Math.abs(Math.sin(phase * 0.7 + i * 0.35)));
+                    const h = Math.max(3, amp * (c.height - 6));
+                    const x = i * gap + 2;
+                    const y = c.height - h - 2;
+                    ctx.fillStyle = recActive ? '#ffffff' : 'rgba(232, 241, 244, 0.65)';
+                    ctx.fillRect(x, y, Math.max(2, gap - 4), h);
+                }
+                phase += 0.14;
+                requestAnimationFrame(loop);
+            }
+            loop();
+        }
+
+        /* ============================================================
+           PURE DOT-MATRIX 3D EARTH GLOBE (Zero Solid Lines)
+           ============================================================ */
         function startEarthGlobe() {
             const c = document.getElementById('earth-canvas');
             const ctx = c.getContext('2d');
             const cx = c.width / 2;
             const cy = c.height / 2;
-            const r = 86;
-            let rot = 0;
+            const r = 82;
+            let rot = 0.4;
 
             const continents = [
-                [[70,-160],[60,-140],[50,-125],[35,-120],[20,-105],[15,-85],[25,-80],[45,-65],[60,-65],[70,-95],[70,-160]],
-                [[10,-75],[0,-80],[-15,-75],[-35,-72],[-54,-68],[-40,-62],[-20,-40],[-5,-35],[5,-52],[10,-75]],
-                [[36,-9],[44,-8],[50,2],[58,10],[68,20],[70,60],[65,120],[60,165],[40,140],[22,114],[10,105],[22,88],[8,77],[25,60],[30,32],[36,-9]],
-                [[35,-5],[32,32],[12,44],[-10,40],[-34,20],[-15,12],[5,2],[15,-17],[35,-5]],
-                [[-12,130],[-20,148],[-37,150],[-35,116],[-20,114],[-12,130]]
+                [[71,-156],[68,-135],[62,-140],[58,-136],[50,-126],[42,-124],[34,-120],[23,-110],[18,-103],[15,-92],[18,-88],[21,-87],[25,-97],[29,-94],[30,-85],[25,-80],[31,-81],[36,-76],[41,-72],[45,-66],[48,-54],[54,-58],[60,-65],[66,-68],[72,-80],[74,-95],[70,-120],[71,-156]],
+                [[60,-44],[65,-52],[72,-55],[78,-68],[82,-45],[81,-20],[74,-20],[68,-28],[60,-44]],
+                [[11,-74],[8,-77],[1,-80],[-6,-81],[-15,-76],[-22,-70],[-35,-72],[-46,-75],[-54,-70],[-52,-68],[-42,-63],[-36,-57],[-30,-50],[-23,-42],[-13,-38],[-6,-35],[-1,-48],[4,-52],[8,-60],[11,-74]],
+                [[36,-9],[43,-9],[47,-3],[50,2],[54,8],[58,10],[63,11],[70,22],[70,30],[65,40],[58,50],[50,48],[45,38],[42,28],[38,24],[41,16],[44,12],[40,15],[38,13],[43,5],[41,1],[36,-6],[36,-9]],
+                [[50,-5],[58,-5],[57,-2],[51,1],[50,-5]],
+                [[35,-6],[37,10],[33,12],[31,20],[31,32],[22,37],[12,44],[11,51],[2,45],[-6,39],[-15,40],[-25,33],[-34,25],[-34,18],[-26,15],[-17,12],[-6,12],[4,9],[6,2],[5,-8],[11,-16],[16,-17],[22,-17],[28,-13],[35,-6]],
+                [[-13,49],[-18,50],[-25,47],[-24,44],[-16,46],[-13,49]],
+                [[42,28],[45,38],[50,48],[58,50],[66,58],[71,72],[75,95],[73,120],[68,145],[65,172],[58,162],[52,157],[55,138],[48,140],[42,132],[36,129],[35,126],[39,122],[36,120],[31,121],[24,118],[21,110],[16,108],[10,105],[13,101],[4,103],[2,102],[8,98],[16,96],[22,92],[21,87],[15,80],[8,77],[15,74],[22,69],[25,62],[27,56],[30,48],[25,51],[17,54],[13,45],[20,40],[29,34],[34,36],[37,35],[37,27],[42,28]],
+                [[31,130],[35,136],[39,141],[44,144],[43,140],[38,139],[34,132],[31,130]],
+                [[-6,106],[-8,115],[-7,112],[-6,106]],
+                [[1,109],[5,116],[1,118],[-3,115],[-2,110],[1,109]],
+                [[-3,133],[-6,141],[-9,147],[-6,147],[-3,139],[-3,133]],
+                [[-12,131],[-15,141],[-11,142],[-19,146],[-27,153],[-35,150],[-38,145],[-35,136],[-32,131],[-34,122],[-34,115],[-22,114],[-18,122],[-14,127],[-12,131]],
+                [[-35,174],[-41,175],[-46,168],[-42,171],[-35,174]],
+                [[-70,-180],[-68,-120],[-72,-60],[-69,0],[-68,60],[-67,120],[-71,180],[-90,180],[-90,-180],[-70,-180]]
             ];
 
-            function proj(latD, lonD) {
-                const lat = latD * Math.PI / 180;
-                const lon = lonD * Math.PI / 180 + rot;
-                return {
-                    x: cx + Math.cos(lat) * Math.sin(lon) * r,
-                    y: cy - Math.sin(lat) * r,
-                    z: Math.cos(lat) * Math.cos(lon)
-                };
+            function pointInPoly(lat, lon, poly) {
+                let inside = false;
+                for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+                    const yi = poly[i][0], xi = poly[i][1];
+                    const yj = poly[j][0], xj = poly[j][1];
+                    const intersect = ((yi > lat) !== (yj > lat)) &&
+                        (lon < (xj - xi) * (lat - yi) / ((yj - yi) || 1e-7) + xi);
+                    if (intersect) inside = !inside;
+                }
+                return inside;
             }
+
+            function isLand(lat, lon) {
+                for (let i = 0; i < continents.length; i++) {
+                    if (pointInPoly(lat, lon, continents[i])) return true;
+                }
+                return false;
+            }
+
+            const dots = [];
+            const step = 2.8;
+            for (let lat = -86; lat <= 86; lat += step) {
+                const cosLat = Math.cos(lat * Math.PI / 180);
+                const lonStep = step / Math.max(0.22, cosLat);
+                for (let lon = -180; lon < 180; lon += lonStep) {
+                    const land = isLand(lat, lon);
+                    const latRad = lat * Math.PI / 180;
+                    const lonRad = lon * Math.PI / 180;
+                    dots.push({
+                        yNorm: Math.sin(latRad),
+                        cosLat: cosLat,
+                        lonRad: lonRad,
+                        land: land
+                    });
+                }
+            }
+
+            const tilt = 16 * Math.PI / 180;
+            const cosTilt = Math.cos(tilt);
+            const sinTilt = Math.sin(tilt);
 
             function draw() {
                 ctx.clearRect(0, 0, c.width, c.height);
-                ctx.strokeStyle = 'rgba(230,238,240,0.22)';
-                ctx.lineWidth = 1;
-                ctx.beginPath();
-                ctx.arc(cx, cy, r + 9, 0, Math.PI * 2);
-                ctx.stroke();
 
-                ctx.strokeStyle = '#e6eef0';
-                ctx.lineWidth = 1.4;
-                ctx.beginPath();
-                ctx.arc(cx, cy, r, 0, Math.PI * 2);
-                ctx.stroke();
-
-                ctx.strokeStyle = 'rgba(230,238,240,0.16)';
-                ctx.lineWidth = 0.7;
-                for (let lat = -60; lat <= 60; lat += 30) {
-                    ctx.beginPath();
-                    let on = false;
-                    for (let lon = -180; lon <= 180; lon += 12) {
-                        const p = proj(lat, lon);
-                        if (p.z >= 0) {
-                            if (!on) { ctx.moveTo(p.x, p.y); on = true; }
-                            else ctx.lineTo(p.x, p.y);
-                        } else on = false;
-                    }
-                    ctx.stroke();
+                const ringR = r + 10;
+                for (let a = 0; a < Math.PI * 2; a += 0.085) {
+                    const rx = cx + Math.cos(a + rot * 0.4) * ringR;
+                    const ry = cy + Math.sin(a + rot * 0.4) * ringR;
+                    ctx.fillStyle = 'rgba(232, 241, 244, 0.28)';
+                    ctx.fillRect(rx - 0.6, ry - 0.6, 1.2, 1.2);
                 }
 
-                ctx.strokeStyle = '#e6eef0';
-                ctx.lineWidth = 1.3;
-                continents.forEach(poly => {
-                    ctx.beginPath();
-                    let on = false;
-                    poly.forEach(([lat, lon]) => {
-                        const p = proj(lat, lon);
-                        if (p.z > -0.05) {
-                            if (!on) { ctx.moveTo(p.x, p.y); on = true; }
-                            else ctx.lineTo(p.x, p.y);
-                        } else on = false;
-                    });
-                    ctx.stroke();
-                });
+                for (let i = 0; i < dots.length; i++) {
+                    const d = dots[i];
+                    const theta = d.lonRad + rot;
 
-                rot += 0.012;
+                    const x0 = d.cosLat * Math.sin(theta);
+                    const y0 = d.yNorm;
+                    const z0 = d.cosLat * Math.cos(theta);
+
+                    const y1 = y0 * cosTilt - z0 * sinTilt;
+                    const z1 = y0 * sinTilt + z0 * cosTilt;
+
+                    if (z1 < -0.15) {
+                        if (d.land) {
+                            const sx = cx + x0 * r;
+                            const sy = cy - y1 * r;
+                            ctx.fillStyle = 'rgba(232, 241, 244, 0.09)';
+                            ctx.fillRect(sx - 0.6, sy - 0.6, 1.2, 1.2);
+                        }
+                        continue;
+                    }
+
+                    const sx = cx + x0 * r;
+                    const sy = cy - y1 * r;
+                    const depth = Math.max(0, (z1 + 0.15) / 1.15);
+
+                    if (d.land) {
+                        const alpha = (0.3 + depth * 0.7).toFixed(2);
+                        const sz = 1.3 + depth * 0.95;
+                        ctx.fillStyle = `rgba(240, 248, 250, ${alpha})`;
+                        ctx.fillRect(sx - sz * 0.5, sy - sz * 0.5, sz, sz);
+                    } else {
+                        const alpha = (0.06 + depth * 0.16).toFixed(2);
+                        ctx.fillStyle = `rgba(232, 241, 244, ${alpha})`;
+                        ctx.fillRect(sx - 0.5, sy - 0.5, 1.0, 1.0);
+                    }
+                }
+
+                rot += 0.011;
                 requestAnimationFrame(draw);
             }
             draw();
@@ -1347,9 +1537,11 @@ for (let i = 1; i <= 3; i++) {
             playKeyClick();
             document.getElementById('editor-file-label').textContent = name;
             if (name === 'index.html') {
-                document.getElementById('code-editor').value = '<!DOCTYPE html>\n<html>\n<body style="background:#05080a;color:#e6eef0;font-family:monospace;padding:24px;">\n  <h1>IEREX-UI SANDBOX</h1>\n  <p>Running inside IEREX-UI.</p>\n</body>\n</html>';
+                document.getElementById('code-editor').value = '<!DOCTYPE html>\n<html>\n<body style="background:#040709;color:#e8f1f4;font-family:monospace;padding:24px;">\n  <h1>IEREX-UI SANDBOX</h1>\n  <p>Running inside IEREX-UI.</p>\n</body>\n</html>';
+            } else if (name === 'notes.md') {
+                document.getElementById('code-editor').value = '# IEREX-UI Notes\n- Dot-matrix 3D globe active\n- REC & SFX audio bus ready\n- Custom shell & editor loaded';
             } else {
-                document.getElementById('code-editor').value = 'console.log("IEREX-UI Kernel v2.2.8 Active");';
+                document.getElementById('code-editor').value = 'console.log("IEREX-UI Kernel v2.3.0 Active");';
             }
             switchTab('editor');
         }
@@ -1364,7 +1556,7 @@ for (let i = 1; i <= 3; i++) {
                 return;
             }
             switchTab('shell');
-            appendTerm(`ierex@system:~$ node ${fname}`, true);
+            appendTerm(`ierex@system:~$ node ${fname}`);
             const customConsole = {
                 log: (...a) => appendTerm(a.join(' ')),
                 error: (...a) => appendTerm('[ERR] ' + a.join(' '))
@@ -1383,7 +1575,7 @@ for (let i = 1; i <= 3; i++) {
             playKeyClick();
         }
 
-        function appendTerm(text, raw = false) {
+        function appendTerm(text) {
             const out = document.getElementById('term-output');
             const div = document.createElement('div');
             div.className = 'term-line';
@@ -1402,15 +1594,17 @@ for (let i = 1; i <= 3; i++) {
             appendTerm(`ierex@system:~$ ${cmd}`);
             const low = cmd.toLowerCase();
             if (low === 'help') {
-                appendTerm('Commands: help | clear | ls | whoami | date | editor | reboot');
+                appendTerm('Commands: help | clear | ls | whoami | date | rec | editor | reboot');
             } else if (low === 'clear') {
                 document.getElementById('term-output').innerHTML = '';
             } else if (low === 'ls') {
-                appendTerm('index.html   kernel.js   ierex_core.sys');
+                appendTerm('index.html   kernel.js   ierex_core.sys   notes.md');
             } else if (low === 'whoami') {
                 appendTerm('ierex');
             } else if (low === 'date') {
                 appendTerm(new Date().toString());
+            } else if (low === 'rec') {
+                triggerRecSound();
             } else if (low === 'editor') {
                 switchTab('editor');
             } else if (low === 'reboot') {
@@ -1424,6 +1618,7 @@ for (let i = 1; i <= 3; i++) {
             buildVirtualKeyboard();
             startTelemetry();
             startCpuWave();
+            startAudioSpectrum();
             startEarthGlobe();
             runBootSequence();
         });
